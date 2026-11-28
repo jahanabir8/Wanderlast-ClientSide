@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { ToastContainer, toast } from 'react-toastify';
 import Navbar from "@/components/Home/Navbar";
+import Footer from "@/components/Home/Footer";
 
 const josefinSans = Josefin_Sans({
   subsets: ["latin"],
@@ -26,6 +27,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <main>
               {children}
             </main>
+
+            <Footer />
             
 
           <ToastContainer />
