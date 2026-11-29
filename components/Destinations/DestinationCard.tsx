@@ -29,11 +29,6 @@ const DestinationCard = ({ destination }: DestinationCardProps) => {
                     sizes='(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw'
                     className='object-cover transition-transform duration-500 group-hover:scale-[1.03]'
                 />
-                {/* <div className='absolute top-2 right-2 flex items-center gap-1 rounded-sm bg-white/95 px-1.5 py-1 text-[11px] leading-none font-semibold text-neutral-900 shadow-sm'>
-                    {destination.rating.toFixed(1)}
-                    <Star className='size-3 fill-neutral-900' aria-hidden='true' />
-                    <span className='sr-only'>out of 5</span>
-                </div> */}
             </div>
 
             <div className='flex flex-1 flex-col pt-3'>
@@ -55,7 +50,7 @@ const DestinationCard = ({ destination }: DestinationCardProps) => {
                     {destination.duration}
                 </p>
 
-                <Link href='/details'
+                <Link href={`/destinations/${destination._id}`}
                     className='mt-3 flex w-fit items-center gap-1 text-[11px] font-bold tracking-wide text-[#15A1BF] uppercase transition-colors hover:text-[#1290ab] cursor-pointer'
                 >
                     Book Now
