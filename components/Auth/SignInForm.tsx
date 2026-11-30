@@ -35,10 +35,11 @@ const GoogleIcon = () => (
 );
 
 const SignInForm = () => {
-  const handleSignIn = async (e) => {
+  const handleSignIn = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const formData = new FormData(e.currentTarget);
-    const data: Record<string, string> = Object.fromEntries(formData.entries());
+    // const data: Record<string, string> = Object.fromEntries(formData.entries());
+    const data = Object.fromEntries(formData.entries()) as Record<string, string>;
     console.log(data);
     
     const { data: resData, error } = await signIn.email({
@@ -89,7 +90,7 @@ const SignInForm = () => {
                 />
               </div>
             </Field>
-
+              
             <Field className="gap-1.5">
               <FieldLabel
                 htmlFor="password"
